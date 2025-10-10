@@ -38,13 +38,62 @@ Associated research paper:
 ├── LDPC_codes/ # 🎯 LDPC code implementations (training & inference)
 ├── BCH_codes/ # 📊 BCH code implementations (training & inference)
 ├── RS_codes/ # 🧠 Reed-Solomon code implementations (training & inference)
-├── utils/ # 🔧 Utility functions (visualization, analysis)
+├── utilities/ # 🔧 Utility functions (visualization, analysis)
 ├── LICENSE # 📄 MIT License
 ├── PATENTS # ⚖️ Patent disclosure (English)
 ├── PATENTS.zh-CN # ⚖️ 专利声明 (中文)
 └── README.md # 📖 Project documentation
 
 ---
+## Suggested Roadmap
+
+### LDPC Code Implementation Workflow
+
+#### ⚡ Training Stage
+
+1. **Training Data Generation** (`Training_data_gen_128`)
+   - Generate training datasets for model development
+
+2. **NMS Model Training** (`LDPC_128_training`) 
+   - Train NMS (Normalized Min-Sum) model
+   - Obtain training samples for DIA model
+
+3. **DIA Model Training** (`DL_Training` with `ALMLT=False`)
+   - Train DIA model with ALMLT option disabled
+   - Prepare for decoding path optimization
+
+4. **Decoding Path Optimization** (`Optimizing_decoding_path`)
+   - Optimize and secure decoding path based on bit reliability estimates from DIA model
+   - Establish effective decoding path
+
+5. **SWA Model Training** (`DL_Training` with `ALMLT=True`)
+   - Train SWA model with ALMLT option enabled
+   - Finalize model training phase
+
+#### 🧪 Testing Stage
+
+1. **Testing Data Generation** (`Testing_data_gen_128`)
+   - Generate comprehensive testing datasets across SNR points
+
+2. **NMS Performance Evaluation** (`LDPC_128_testing`)
+   - Record Frame Error Rate (FER) metrics per SNR
+   - Obtain NMS decoding failure files for each SNR point
+
+3. **Advanced Decoding** (`DL_Testing`)
+   - Utilize trained DIA and SWA models to decode NMS failures
+   - Process saved failure files across all SNR points
+
+#### 📊 Validation & Analysis Stage
+
+- **`Original_OSD_Testing` Package**
+  - Validates divergence of mean reliability from ALMLT calculations by generating
+   curves for real NMS decoding failures.
+  - **Output**: Figure 5 (page 6) in the paper
+
+- **`Testing_decoding_path` Package**
+  - Validates effectiveness of optimized decoding paths from `Optimizing_decoding_path` by
+  assessing decoding path optimization results
+  - **Output**: Figure 6 (page 6) in the paper
 
 ## 🎯 Key Features
 
