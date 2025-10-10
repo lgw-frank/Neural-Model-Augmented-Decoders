@@ -47,6 +47,8 @@ Associated research paper:
 ---
 ## 🔍 Suggested Roadmap
 
+Strongly recommend to read the `Readme.md` file in each package to get an overview of the main functionality, inputs, and outputs.
+
 ### 📚 LDPC Code Implementation Workflow
 
 #### ⚡ Training Stage
