@@ -45,9 +45,9 @@ Associated research paper:
 └── README.md # 📖 Project documentation
 
 ---
-## Suggested Roadmap
+## 🔍 Suggested Roadmap
 
-### LDPC Code Implementation Workflow
+### 📚 LDPC Code Implementation Workflow
 
 #### ⚡ Training Stage
 
