@@ -21,4 +21,4 @@ This directory contains Python scripts for generating figures from the arXiv pap
 
 ## Important Notice
 
-Some data in the data files may need to be manually collected from various log files or output files in varied packages of codes throughout the projects.
+Some data in the data files may need to be manually collected from various log files or output files in varied packages of codes throughout the project.
