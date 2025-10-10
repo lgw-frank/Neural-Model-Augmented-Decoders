@@ -1,0 +1,16 @@
+LDPC (128,64) code: decoding path = 10000, relax factor = 4, soft_margin = 0.5, window width = 5, block size = 10, (snr,num_teps):
+[(1.0, 4330), (1.5, 2792), (2.0, 1650), (2.5, 786), (3.0, 326), (3.5, 157)]
+LDPC (128,64) code: decoding path = 10000, relax factor = 4, soft_margin = 0.5, window width = 5, block size = 100, (snr,num_teps):
+[(1.0, 4412),(1.25,3342), (1.5, 2764),(1.75,2130), (2.0, 1629),(2.25,1265), (2.5, 982),(2.75,813), (3.0, 708), (3.25, 596)]
+BCH (127,64) code:decoding path = 10000, relax factor = 4, soft_margin = 0.5, window width = 5, block size = 10, (snr,num_teps):
+[(1.0,3986), (1.5, 2297), (2.0, 1287), (2.5, 631), (3.0, 286), (3.5, 155)]
+BCH (127,64) code:decoding path = 10000, relax factor = 4, soft_margin = 0.5, window width = 5, block size = 100, (snr,num_teps):
+[(1.0,3505), (1.5, 1955), (2.0, 1118), (2.5, 697), (3.0, 559), (3.5, 526)]
+BCH (127,99) code:decoding path = 1000, relax factor = 10, soft_margin = 0.5, window width = 5, block size = 10, (snr,num_teps):
+[(1.0,775), (1.5, 640), (2.0, 453), (2.5, 308), (3.0, 163), (3.5, 95),(4.0,66),(4.5,54)]
+BCH (127,99) code:decoding path = 1000, relax factor = 10, soft_margin = 0.5, window width = 5, block size = 100, (snr,num_teps):
+[(1.0,890), (1.5, 856), (2.0, 741), (2.5, 663), (3.0, 588), (3.5, 537),(4.0,512),(4.5,504)]
+RS (31,25) code:decoding path = 1000, relax factor = 10, soft_margin = 0.5, window width = 5, block size = 10, (snr,num_teps):
+[(2.0, 679), (2.5,468), (3.0, 292), (3.5, 167), (4.0, 94), (4.5, 65)]
+RS (31,25) code:decoding path = 1000, relax factor = 10, soft_margin = 0.5, window width = 5, block size = 100, (snr,num_teps):
+[(2.0, 790), (2.5,671), (3.0, 603), (3.5, 543), (4.0, 513), (4.5, 504)]
