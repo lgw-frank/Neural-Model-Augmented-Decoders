@@ -20,7 +20,7 @@ A practical implementation achieving optimal trade-offs among **FER performance*
 > 开源许可证**未授予**这些专利技术的商业使用权。商业用途需要单独授权。
 
 **For details, please see:** [`LICENSE`](LICENSE) and [`PATENTS`](PATENTS)  
-**详情请参阅：** [`LICENSE`](LICENSE) 和 [`PATENTS`](PATENTS) 文件
+**详情请参阅：** [`LICENSE`](LICENSE.zh-CN) 和 [`PATENTS`](PATENTS.zh-CN) 文件
 
 ---
 
