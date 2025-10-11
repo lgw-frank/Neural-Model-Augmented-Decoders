@@ -45,6 +45,7 @@ def global_setting(argv):
        
     set_map('regular_matrix',False)
     set_map('generate_extended_parity_check_matrix',True)
+    set_map('original_NMS_indicator',False)
     
     set_map('reduction_iteration',4)       
     set_map('redundancy_factor',2)

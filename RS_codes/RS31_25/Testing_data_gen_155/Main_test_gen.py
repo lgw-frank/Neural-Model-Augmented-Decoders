@@ -38,7 +38,7 @@ test_batch = GL.get_map('testing_batch_number')
 nDatas_test = test_batch*batch_size 
 
 if GL.get_map('Rayleigh_fading'):  
-    duration = 1  # 瑞利衰落因子持续时间(单位: 传输一个bit所用时间的倍数)   
+    duration = 1   # Rayleigh fading factor duration (unit: multiples of time to transmit one bit)  
     GL.set_map('duration',duration)
     suffix = 'Rayleigh_awgn_duration_'+str(GL.get_map('duration'))
 else:

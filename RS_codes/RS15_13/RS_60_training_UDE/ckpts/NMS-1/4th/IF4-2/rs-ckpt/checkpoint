@@ -1,0 +1,12 @@
+model_checkpoint_path: "rs-ckpt-500"
+all_model_checkpoint_paths: "rs-ckpt-300"
+all_model_checkpoint_paths: "rs-ckpt-350"
+all_model_checkpoint_paths: "rs-ckpt-400"
+all_model_checkpoint_paths: "rs-ckpt-450"
+all_model_checkpoint_paths: "rs-ckpt-500"
+all_model_checkpoint_timestamps: 1760158871.248241
+all_model_checkpoint_timestamps: 1760158882.8575773
+all_model_checkpoint_timestamps: 1760158894.385041
+all_model_checkpoint_timestamps: 1760158907.7918544
+all_model_checkpoint_timestamps: 1760158921.7448425
+last_preserved_timestamp: 1760158802.5847325

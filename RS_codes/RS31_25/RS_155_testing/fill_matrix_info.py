@@ -52,6 +52,7 @@ class Code:
         self.load_code(H_filename) 
         
     def load_code(self,file_path):
+        prefix_str = GL.get_map('prefix_str')
          # Load the matrix
         H = load_parity_check_matrix(file_path)
         #print(f'\nH with shape: {H.shape}')  # Check dimensions  
@@ -60,12 +61,12 @@ class Code:
         self.k = self.G.shape[0] 
         self.n = self.G.shape[1]   
         self.original_H = H
-        if GL.get_map('regular_matrix'):
+        if GL.get_map('regular_matrix') or GL.get_map('original_NMS_indicator'):
             self.H = H
         else:
            reduction_iteration = GL.get_map('reduction_iteration')
            redundancy_factor = GL.get_map('redundancy_factor')
-           absolute_head = '../RS_'+str(self.n)+'_training/ckpts/'
+           absolute_head = f'../{prefix_str.upper()}_'+str(self.n)+'_training/ckpts/'
            saved_file = absolute_head + 'extended_parity_check_matrix_'+str(redundancy_factor)+'_'+str(reduction_iteration)+'.pkl'                       
            os.makedirs(os.path.dirname(saved_file), exist_ok=True)
            unique_H_list = []
@@ -74,26 +75,35 @@ class Code:
                # Simulated annealing parameters
                initial_temp = 1000
                cooling_rate = 0.995
-               num_iterations = 1000
+               num_iterations = 3000
                # Adjust this factor to balance between minimizing 4-cycles and row weight variation
-               beta  = 1 
+               beta  = 1
                #initial reduction of row weight
+               target_rank = self.n-self.k
+               redundancy_factor = GL.get_map('redundancy_factor') #redundancy multiplier 
+               tolerated_max = int(target_rank*redundancy_factor)
                unique_H = self.sparsify_parity_check_matrix(H.copy())
                unique_H_list.append(unique_H)
                for i in range(reduction_iteration):
                    #further reductin of row weigtht
+                   unique_H = unique_H[:tolerated_max]
                    unique_H = self.refined_sparsify_parity_check_matrix(unique_H.copy())  
-                   unique_H_list.append(unique_H)
+                   unique_H_list.append(unique_H[:tolerated_max])
                #construct full-rank parity-check matrix
-               full_rank_matrix = self.add_cyclic_shifts_to_full_rank(unique_H_list,self.n-self.k)
-               redundancy_factor = GL.get_map('redundancy_factor') #redundancy multiplier              
-               gap_rows = int(redundancy_factor*(self.n-self.k))-full_rank_matrix.shape[0]
+
+               full_rank_matrix = self.add_cyclic_shifts_to_full_rank(unique_H_list,target_rank)        
+
+               target_rows = int(redundancy_factor*(self.n-self.k))
+               gap_rows = target_rows-full_rank_matrix.shape[0]
                min_H = full_rank_matrix.copy()
                reordered_matrix = self.sort_rows_by_weight(full_rank_matrix)
                if gap_rows > 0:
                    for i in range(gap_rows):
                        j = i%reordered_matrix.shape[0]
                        min_H = np.vstack([min_H,reordered_matrix[j:j+1]])
+               else:
+                   min_H = self.reduce_matrix_rank_preserving(reordered_matrix,target_rows) 
+                   
                H_optimized, _ = self.simulated_annealing_row_operations(min_H, initial_temp, cooling_rate, num_iterations, beta)
                H_optimized = np.unique(H_optimized,axis=0)
                #self.print_matrix_info(H_optimized)
@@ -282,9 +292,8 @@ class Code:
         sorted_matrix = matrix[sorted_indices]
         
         return sorted_matrix
-
-    
-    def reduce_matrix_rank_preserving(self,matrix):
+ 
+    def reduce_matrix_rank_preserving(self,matrix,target_rows):
         """
         Reduce a binary matrix by removing rows from the bottom while preserving the original rank.
         
@@ -316,7 +325,7 @@ class Code:
         # Iterate from last row to first
         for i in range(len(reduced_matrix)-1, -1, -1):
             # Early termination condition
-            if len(reduced_matrix) == original_rank:
+            if len(reduced_matrix) == original_rank or len(reduced_matrix) == target_rows:
                 break
             # Temporarily remove the i-th row
             temp_matrix = np.delete(reduced_matrix, i, axis=0)
@@ -327,6 +336,7 @@ class Code:
             # Else: keep the row in the matrix
         
         return reduced_matrix
+
 
 
     def get_canonical_rotation(self,arr):
@@ -405,14 +415,16 @@ class Code:
         return preserved_order_unique
 
     def add_cyclic_shifts_to_full_rank(self,matrix_list,target_rank):
-        shrinked_matrix = matrix_list[-1]
-        current_rank = self.detect_rank(shrinked_matrix)
-        shrinked_matrix = self.sort_rows_by_weight(shrinked_matrix)
-        base_matrix = self.reduce_matrix_rank_preserving(shrinked_matrix)
+        macro_matrix = np.concatenate(matrix_list,axis=0)
+        unique_macro_matrix = np.unique(macro_matrix,axis=0)
+        row_groups,weight_list = self.group_rows_by_weight_acquire_rank(unique_macro_matrix)
+        base_matrix = row_groups[weight_list[0]]
+        current_rank = self.detect_rank(base_matrix)
         if current_rank < target_rank:
             early_terminator = False
-            for matrix in reversed(matrix_list):  
-                dilated_matrix = self.generate_all_cyclic_shifts(matrix)
+            for weight in weight_list:  
+                element_matrix = row_groups[weight]
+                dilated_matrix = self.generate_all_cyclic_shifts(element_matrix)
                 for new_row in dilated_matrix:
                     if any(np.array_equal(new_row, row) for row in base_matrix):
                         continue
@@ -461,7 +473,7 @@ class Code:
         #verify ths syndrome equal to all-zero matrix
         syndrome_result = unique_H_matrix.dot(self.G.T)%2
         if np.all(syndrome_result==0):
-          print("Initial parity checks passed !")
+          print("Initial parity checks passed !\n")
         else:
           print("Something wrong happened, parity check failed !")  
         return unique_H_matrix
@@ -474,15 +486,18 @@ class Code:
         Returns:
         dict: Keys are weights, and values are submatrices with rows of the same weight.
         """
+        ordered_matrix = self.sort_rows_by_weight(matrix)
         # Calculate Hamming weight for each row
-        row_weights = np.sum(matrix, axis=1)       
+        row_weights = np.sum(ordered_matrix, axis=1)       
         # Group rows by their weight
-        weight_groups = {}
+        row_groups = {}
+        weight_list = []
         for weight in np.sort(np.unique(row_weights)):
+            weight_list.append(weight)
             # Find indices of rows with the current weight
             indices = np.where(row_weights == weight)[0]
             # Extract corresponding rows
-            weight_groups[weight] = matrix[indices]    
+            row_groups[weight] = ordered_matrix[indices]    
         # Print results
         # print('summary:Rank dist of varied Hamming Weights:',end=' ')
         # for weight, submatrix in weight_groups.items():
@@ -490,7 +505,7 @@ class Code:
         #     print(f"(W:{weight},R:{rank_value})",end=' ')
         # rank_value = np.linalg.matrix_rank(GF2(matrix))
         # print(f'\nTotal Rank:{rank_value}')
-        return weight_groups
+        return row_groups,weight_list
     
     
     def refined_sparsify_parity_check_matrix(self,unique_ref_H):
@@ -508,7 +523,7 @@ class Code:
           print("Advanced parity checks passed !")
         else:
           print("Something wrong happened, parity check failed !")  
-        self.group_rows_by_weight_acquire_rank(unique_ref_H)
+        #self.group_rows_by_weight_acquire_rank(unique_ref_H)
         unique_ref_H = self.sort_rows_by_weight(unique_ref_H)
         print('')
         return unique_ref_H   

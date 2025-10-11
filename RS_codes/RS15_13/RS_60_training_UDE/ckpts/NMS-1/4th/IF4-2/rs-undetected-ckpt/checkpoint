@@ -1,0 +1,12 @@
+model_checkpoint_path: "rs-undetected-ckpt-5000"
+all_model_checkpoint_paths: "rs-undetected-ckpt-4800"
+all_model_checkpoint_paths: "rs-undetected-ckpt-4850"
+all_model_checkpoint_paths: "rs-undetected-ckpt-4900"
+all_model_checkpoint_paths: "rs-undetected-ckpt-4950"
+all_model_checkpoint_paths: "rs-undetected-ckpt-5000"
+all_model_checkpoint_timestamps: 1760162579.8985953
+all_model_checkpoint_timestamps: 1760162588.0968118
+all_model_checkpoint_timestamps: 1760162595.541029
+all_model_checkpoint_timestamps: 1760162603.6482408
+all_model_checkpoint_timestamps: 1760162610.3815312
+last_preserved_timestamp: 1760159024.3298223
