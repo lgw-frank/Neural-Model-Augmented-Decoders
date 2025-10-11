@@ -72,6 +72,6 @@ for i in range(len(snr_list)):
 print(f'Summary of FER:{FER_list}')
 with open(log_filename,'a+') as f:
   f.write(f'\n Summary of FER:{FER_list}')
-  f.write(f'\n Summary of draw_data:{delta_draw_list}')
+  f.write(f'\n Summary of draw_data:{draw_data}')
 T2 =time.time()
 print('Running time:%s seconds!'%(T2 - T1))
