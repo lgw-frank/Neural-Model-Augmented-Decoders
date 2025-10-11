@@ -1,0 +1,12 @@
+model_checkpoint_path: "bch-ckpt-500"
+all_model_checkpoint_paths: "bch-ckpt-300"
+all_model_checkpoint_paths: "bch-ckpt-350"
+all_model_checkpoint_paths: "bch-ckpt-400"
+all_model_checkpoint_paths: "bch-ckpt-450"
+all_model_checkpoint_paths: "bch-ckpt-500"
+all_model_checkpoint_timestamps: 1760143386.6985705
+all_model_checkpoint_timestamps: 1760143409.5260715
+all_model_checkpoint_timestamps: 1760143432.7679324
+all_model_checkpoint_timestamps: 1760143456.3865178
+all_model_checkpoint_timestamps: 1760143479.467106
+last_preserved_timestamp: 1760143258.0837786

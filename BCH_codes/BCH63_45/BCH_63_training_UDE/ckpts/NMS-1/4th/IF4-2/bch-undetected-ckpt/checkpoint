@@ -1,0 +1,12 @@
+model_checkpoint_path: "bch-undetected-ckpt-5000"
+all_model_checkpoint_paths: "bch-undetected-ckpt-4800"
+all_model_checkpoint_paths: "bch-undetected-ckpt-4850"
+all_model_checkpoint_paths: "bch-undetected-ckpt-4900"
+all_model_checkpoint_paths: "bch-undetected-ckpt-4950"
+all_model_checkpoint_paths: "bch-undetected-ckpt-5000"
+all_model_checkpoint_timestamps: 1760144036.109625
+all_model_checkpoint_timestamps: 1760144038.8774712
+all_model_checkpoint_timestamps: 1760144041.5106575
+all_model_checkpoint_timestamps: 1760144044.2275343
+all_model_checkpoint_timestamps: 1760144046.7167418
+last_preserved_timestamp: 1760143771.277455
