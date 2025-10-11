@@ -49,8 +49,8 @@ Associated research paper:
 
 Strongly recommend to read the `Readme.md` file in each package to get an overview of the main functionality, inputs, and outputs.
 
-### 📚 LDPC Code Implementation Workflow
-
+### 📚 LDPC Code Implementation Workflow (Similarly for other codes of longer block lengths)
+All related packages are located in `./LDPC_codes/LDPC128_64/`
 #### ⚡ Training Stage
 
 1. **Training Data Generation** (`Training_data_gen_128`)
